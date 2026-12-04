@@ -192,8 +192,7 @@ th:first-child,td:first-child{padding-left:0;width:36%;color:#cfd3cb}
   .hero{min-height:660px;grid-template-columns:1fr;padding:56px 22px 55px;align-content:start}
   .hero h1{font-size:52px}
   .hero-intro{font-size:16px}
-  .hero-aside{height:220px;transform:scale(.65);margin:-2px auto -3px;width:100%}
-  .planet{width:200px;height:200px}
+  .hero-aside{height:390px;width:360px;max-width:100%;transform:scale(.65);transform-origin:center;margin:-50px auto -50px}
   .hero-actions{align-items:flex-start;flex-direction:column;gap:13px}
   .hero-bottom{left:22px;right:22px;font-size:10px}
   .facts{padding:24px 18px;grid-template-columns:1fr;gap:16px}
