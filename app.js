@@ -17,8 +17,27 @@
   text('compare-eyebrow', d.comparison.eyebrow); text('compare-title', d.comparison.title); text('compare-note', d.comparison.note);
   $('comparison').innerHTML = `<thead><tr>${d.comparison.columns.map((c, i) => `<th scope="col"${i === 0 ? ' class="first-col"' : ''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${d.comparison.rows.map((row) => `<tr>${row.map((cell, i) => `<td${i === 0 ? ' class="first-col"' : ''}>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody>`;
   text('program-eyebrow', d.programme.eyebrow); text('program-title', d.programme.title); text('program-intro', d.programme.intro); text('program-notice', d.programme.notice);
-  const renderWorks = (list, kind) => list.map((w) => `<article class="work-card"><span class="work-kind">${kind}</span><h4>${esc(w.title)}</h4><p>${esc(w.author)} · ${esc(w.year)}</p><a href="https://en.wikipedia.org/wiki/${encodeURIComponent(w.wiki.replace(/ /g, '_'))}" target="_blank" rel="noopener noreferrer">${esc(d.programme.linkLabel)} <span aria-hidden="true">↗</span></a></article>`).join('');
+  const renderWorks = (list, kind) => list.map((w) => {
+    const initial = esc(w.title.trim().charAt(0).toUpperCase());
+    return `<article class="work-card"><div class="work-media"><span class="work-fallback" aria-hidden="true">${initial}</span><img class="work-thumb" loading="lazy" decoding="async" alt="" data-wiki="${esc(w.wiki)}"></div><div class="work-body"><span class="work-kind">${kind}</span><h4>${esc(w.title)}</h4><p>${esc(w.author)} · ${esc(w.year)}</p><a href="https://en.wikipedia.org/wiki/${encodeURIComponent(w.wiki.replace(/ /g, '_'))}" target="_blank" rel="noopener noreferrer">${esc(d.programme.linkLabel)} <span aria-hidden="true">↗</span></a></div></article>`;
+  }).join('');
   $('program-years').innerHTML = [d.programme.first, d.programme.terminal].map((year) => `<section class="year-block"><div class="year-heading"><div><span class="year-kicker">${esc(d.ui.cycleLabel)}</span><h3>${esc(year.heading)}</h3></div><div><span class="year-dates">${esc(year.years)}</span><a class="source-link" href="${esc(year.url)}" target="_blank" rel="noopener noreferrer">${esc(year.source)} ↗</a></div></div><h4 class="work-group-title">${esc(d.programme.literaryLabel)} <span>${year.literary.length} titres</span></h4><div class="work-grid">${renderWorks(year.literary, d.ui.literatureTag)}</div><h4 class="work-group-title film-title">${esc(d.programme.filmLabel)} <span>${year.films.length} titres</span></h4><div class="work-grid">${renderWorks(year.films, d.ui.filmTag)}</div></section>`).join('');
+
+  document.querySelectorAll('.work-thumb[data-wiki]').forEach((img) => {
+    const wiki = img.getAttribute('data-wiki');
+    if (!wiki) return;
+    fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wiki.replace(/ /g, '_'))}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && data.thumbnail && data.thumbnail.source) {
+          img.src = data.thumbnail.source;
+          img.addEventListener('load', () => {
+            img.classList.add('is-loaded');
+          }, { once: true });
+        }
+      })
+      .catch(() => {});
+  });
   text('themes-eyebrow', d.themes.eyebrow); text('themes-title', d.themes.title); text('themes-caption', d.themes.caption); $('theme-columns').innerHTML = [d.themes.first, d.themes.second].map((items, i) => `<div class="theme-column"><span>0${i + 1} / ${esc(d.ui.themeCategories[i])}</span><ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
   text('career-eyebrow', d.careers.eyebrow); text('career-title', d.careers.title); text('career-intro', d.careers.intro); text('career-note', d.careers.note);
   $('career-grid').innerHTML = d.careers.groups.map((group) => `<article class="career-card"><span class="career-icon">${esc(group.icon)}</span><h3>${esc(group.sector)}</h3><ul>${group.roles.map((role) => `<li>${esc(role)}</li>`).join('')}</ul><p>${esc(group.edge)}</p></article>`).join('');
