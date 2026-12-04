@@ -4,7 +4,6 @@
   const d = window.siteData;
   if (!d) return;
   document.querySelector('.table-scroll').setAttribute('aria-label', d.ui.tableLabel);
-  document.querySelector('.table-scroll').setAttribute('aria-label', d.ui.tableLabel);
   const $ = (id) => document.getElementById(id);
   const text = (id, value) => { if ($(id)) $(id).textContent = value; };
   const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -27,8 +26,53 @@
   text('faq-eyebrow', d.ui.faqEyebrow);
   $('faq-title').innerHTML = esc(d.ui.faqTitle).replace(/\n/g, '<br>');
   $('faq-list').innerHTML = d.faq.map((item, i) => `<details class="faq-item"><summary><span class="faq-num">0${i + 1}</span>${esc(item.q)}<span class="faq-plus" aria-hidden="true"></span></summary><p>${esc(item.a)}</p></details>`).join('');
-  toggle.setAttribute('aria-label', d.ui.menuOpen); text('footer-updated', d.ui.updated); text('footer-title', d.footer.title); text('footer-text', d.footer.text); $('footer-source').textContent = d.footer.sourceLabel; $('footer-source').href = d.footer.sourceUrl; text('footer-back', d.footer.back);
+
   const toggle = document.querySelector('.menu-toggle');
-  toggle.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') === 'true'; toggle.setAttribute('aria-expanded', String(!open)); toggle.setAttribute('aria-label', open ? d.ui.menuOpen : d.ui.menuClose); document.querySelector('.site-header').classList.toggle('nav-open', !open); });
-  $('nav').addEventListener('click', (event) => { if (event.target.closest('a')) { toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', d.ui.menuOpen); document.querySelector('.site-header').classList.remove('nav-open'); } });
+  toggle.setAttribute('aria-label', d.ui.menuOpen);
+  text('footer-updated', d.ui.updated); text('footer-title', d.footer.title); text('footer-text', d.footer.text); $('footer-source').textContent = d.footer.sourceLabel; $('footer-source').href = d.footer.sourceUrl; text('footer-back', d.footer.back);
+
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    toggle.setAttribute('aria-label', open ? d.ui.menuOpen : d.ui.menuClose);
+    document.querySelector('.site-header').classList.toggle('nav-open', !open);
+  });
+
+  const navLinks = Array.from(document.querySelectorAll('#nav a'));
+  const setActiveLink = (href) => {
+    navLinks.forEach((link) => {
+      link.classList.toggle('is-active', link.getAttribute('href') === href);
+    });
+  };
+
+  $('nav').addEventListener('click', (event) => {
+    const link = event.target.closest('a');
+    if (link) {
+      setActiveLink(link.getAttribute('href'));
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', d.ui.menuOpen);
+      document.querySelector('.site-header').classList.remove('nav-open');
+    }
+  });
+
+  const sectionTargets = navLinks
+    .map((link) => {
+      const href = link.getAttribute('href');
+      const el = href && href.startsWith('#') ? document.querySelector(href) : null;
+      return el ? { href, el } : null;
+    })
+    .filter(Boolean);
+
+  if (sectionTargets.length && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const match = sectionTargets.find((item) => item.el === entry.target);
+          if (match) setActiveLink(match.href);
+        }
+      });
+    }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+
+    sectionTargets.forEach((item) => observer.observe(item.el));
+  }
 })();
