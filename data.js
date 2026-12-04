@@ -4,7 +4,7 @@
  * Les liens Wikipédia mènent aux pages en anglais comme demandé.
  */
 window.siteData = {
-  ui: { faqEyebrow: 'FAQ / QUESTIONS FRÉQUENTES', faqTitle: 'Les questions\nqu’on se pose.', cycleLabel: 'CYCLE TERMINAL', literatureTag: 'LITTÉRATURE', filmTag: 'CINÉMA', themeCategories: ['CULTURE', 'SOCIÉTÉ'], updated: 'PROGRAMMES VÉRIFIÉS : DÉC. 2026', tableLabel: 'Comparatif LLCE et AMC', menuOpen: 'Ouvrir le menu', menuClose: 'Fermer le menu' },
+  ui: { faqEyebrow: 'FAQ / QUESTIONS FRÉQUENTES', faqTitle: 'Les questions\nqu’on se pose.', cycleLabel: 'CYCLE TERMINAL', literatureTag: 'LITTÉRATURE', filmTag: 'CINÉMA', themeCategories: ['LLCE · CULTURE & IMAGINAIRES', 'AMC · ÉCONOMIE, GÉOPOLITIQUE & SOCIÉTÉ'], updated: 'PROGRAMMES VÉRIFIÉS : DÉC. 2026', tableLabel: 'Comparatif LLCE et AMC', menuOpen: 'Ouvrir le menu', menuClose: 'Fermer le menu' },
   nav: [{ label: 'Les spécialités', href: '#choisir' }, { label: 'Au programme', href: '#programme' }, { label: 'Après le bac', href: '#avenir' }],
   hero: {
     eyebrow: 'CAP SUR TON ANGLAIS', title: 'Deux spécialités.\nMille façons d’ouvrir le monde.',
@@ -30,7 +30,23 @@ window.siteData = {
       { title: 'Much Ado About Nothing', author: 'Kenneth Branagh', year: '1993', wiki: 'Much Ado About Nothing (1993 film)' }, { title: 'The Piano', author: 'Jane Campion', year: '1993', wiki: 'The Piano' }, { title: '12 Angry Men', author: 'Sidney Lumet', year: '1957', wiki: '12 Angry Men (1957 film)' }, { title: 'Killers of the Flower Moon', author: 'Martin Scorsese', year: '2023', wiki: 'Killers of the Flower Moon (film)' }] },
     literaryLabel: 'Œuvres littéraires', filmLabel: 'Œuvres filmiques', linkLabel: 'Lire la page Wikipédia en anglais', notice: 'Les listes sont officielles et datées : Première (2025–2027) et Terminale (2026–2028). Le choix des titres effectivement étudiés appartient aux professeur·es. Pour une année ultérieure, vérifie les nouvelles notes de service du Bulletin officiel.'
   },
-  themes: { eyebrow: 'CE QU’ON PEUT Y EXPLORER', title: 'Des questions qui dépassent la salle de classe', first: ['Gothique et imaginaires effrayants', 'Utopies, dystopies et futurs possibles', 'Amour, rencontres et identités'], second: ['Intelligence artificielle et mondes numériques', 'Inégalités, représentation et diversité', 'Mégapoles, climat et transformations sociales'], caption: 'Exemples inspirés des thèmes et séquences de la présentation d’origine — les sujets précis varient selon le programme et le lycée.' },
+  themes: {
+    eyebrow: 'EXEMPLES D’OBJETS D’ÉTUDE',
+    title: 'Des questions qui dépassent la salle de classe',
+    first: [
+      'Littérature & société : comment la dystopie (Fahrenheit 451, The Handmaid’s Tale) interroge le pouvoir et la liberté',
+      'Histoire culturelle : le gothique et les figures de la peur, d’Edgar Allan Poe au cinéma contemporain',
+      'Arts & identités : rencontres, exil et construction de soi dans le roman et le cinéma anglophones',
+      'Théâtre & satire : critique des mœurs et jeux de langage, d’Oscar Wilde à Harold Pinter'
+    ],
+    second: [
+      'Économie & numérique : les géants de la tech (GAFAM), l’intelligence artificielle et l’avenir du travail',
+      'Géopolitique : le soft power anglophone, les relations transatlantiques et les enjeux du Commonwealth',
+      'Environnement & urbanisme : transition écologique, mégapoles et justice climatique dans le monde anglophone',
+      'Médias & démocratie : liberté de la presse, désinformation et mouvements sociaux contemporains'
+    ],
+    caption: 'Exemples d’objets d’étude en français pour illustrer les différentes approches (littéraire, culturelle, économique, géopolitique, médiatique) — les sujets précis varient selon le programme et le lycée.'
+  },
   careers: { eyebrow: 'ET APRÈS ?', title: 'L’anglais ouvre des portes. Tes autres compétences les franchissent.', intro: 'LLCE ou AMC ne donne pas un métier à elle seule. C’est un vrai plus pour les études et les secteurs où l’anglais, l’analyse, la culture ou la communication comptent — à combiner avec d’autres disciplines et formations.', groups: [
     { icon: '01', sector: 'Tech & numérique', roles: ['UX writer ou concepteur·rice de contenu produit', 'Spécialiste localisation de jeux vidéo et applis', 'Communication produit / relations développeurs'], edge: 'Rendre une interface claire, adapter une expérience à plusieurs cultures, suivre les usages mondiaux.' },
     { icon: '02', sector: 'Commerce international', roles: ['Chargé·e de développement export', 'Marketing international', 'Achats, partenariats et relation client'], edge: 'Négocier et communiquer avec des équipes, clients et marchés de différents pays.' },
