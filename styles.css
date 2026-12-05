@@ -214,6 +214,7 @@ th:first-child,td:first-child{padding-left:0;width:36%;color:#cfd3cb}
   .specialty-card h3{font-size:54px}
   .shared-note{grid-template-columns:34px 1fr;padding:19px 17px}
   .compare-section .section{padding-top:68px;padding-bottom:65px}
+  .table-scroll{position:relative;padding-right:24px;-webkit-mask-image:linear-gradient(to right,black 85%,transparent 100%);mask-image:linear-gradient(to right,black 85%,transparent 100%)}
   th,td{padding:13px 12px;font-size:14px}
   .program-section{padding-top:73px;padding-bottom:70px}
   .year-heading{flex-direction:column;align-items:flex-start;gap:10px}
