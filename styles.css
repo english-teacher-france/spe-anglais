@@ -83,6 +83,21 @@ nav a.is-active{background:var(--coral);color:#fff;border-color:var(--coral)}
 .shared-note h3{font:500 22px var(--serif);margin:0 0 6px}
 .shared-note p{font-size:15px;color:var(--muted);margin:0;max-width:860px}
 
+.quiz-box{margin-top:32px;background:#fff;border:1px solid var(--line);padding:32px 36px}
+.quiz-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.quiz-head h3{font:500 30px/1.1 var(--serif);margin:0}
+.quiz-head span{font:12px var(--mono);color:var(--coral);letter-spacing:.08em}
+.quiz-q{font:500 21px/1.35 var(--serif);margin:0 0 16px}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quiz-opt{text-align:left;padding:16px 18px;border:1px solid var(--line);background:var(--paper);font:600 15px/1.45 var(--sans);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,color .2s,transform .15s}
+.quiz-opt:hover{border-color:var(--coral);background:#fbefe9;transform:translateY(-1px)}
+.quiz-opt.is-selected,.quiz-opt.is-selected:hover{border-color:var(--coral);background:var(--coral);color:#fff}
+.quiz-result{border-top:1px solid var(--line);padding-top:18px}
+.quiz-result strong{display:block;font:500 26px/1.15 var(--serif);color:var(--coral);margin-bottom:8px}
+.quiz-result p{margin:0 0 16px;font-size:15px;color:var(--muted);max-width:680px}
+.quiz-reset{border:1px solid var(--ink);background:transparent;color:var(--ink);padding:10px 18px;font:700 13px var(--sans);cursor:pointer}
+.quiz-reset:hover{background:var(--ink);color:#fff}
+
 .compare-section{background:var(--ink);color:#f7f2e8}
 .compare-section .section{padding-top:86px;padding-bottom:84px}
 .compare-section .eyebrow{color:var(--lime)}
@@ -213,6 +228,8 @@ th:first-child,td:first-child{padding-left:0;width:36%;color:#cfd3cb}
   .specialty-card{padding:26px 24px;min-height:0}
   .specialty-card h3{font-size:54px}
   .shared-note{grid-template-columns:34px 1fr;padding:19px 17px}
+  .quiz-box{padding:22px 20px}
+  .quiz-options{grid-template-columns:1fr}
   .compare-section .section{padding-top:68px;padding-bottom:65px}
   .table-scroll{position:relative;padding-right:24px;-webkit-mask-image:linear-gradient(to right,black 85%,transparent 100%);mask-image:linear-gradient(to right,black 85%,transparent 100%)}
   th,td{padding:13px 12px;font-size:14px}

@@ -46,6 +46,76 @@
   $('faq-title').innerHTML = esc(d.ui.faqTitle).replace(/\n/g, '<br>');
   $('faq-list').innerHTML = d.faq.map((item, i) => `<details class="faq-item"><summary><span class="faq-num">0${i + 1}</span>${esc(item.q)}<span class="faq-plus" aria-hidden="true"></span></summary><p>${esc(item.a)}</p></details>`).join('');
 
+  /* Mini-test d'orientation (#7) */
+  const quizBox = $('quiz-box');
+  if (quizBox) {
+    const questions = [
+      {
+        q: 'Quel type de document préfères-tu analyser ?',
+        llce: 'Un roman, une nouvelle, une pièce de théâtre ou un film.',
+        amc: 'Un article de presse, un discours politique ou une infographie.'
+      },
+      {
+        q: 'Qu’est-ce qui t’attire le plus en cours d’anglais ?',
+        llce: 'Interpréter des symboles, des personnages et l’histoire des idées.',
+        amc: 'Débattre de l’actualité, de la géopolitique et des enjeux de société.'
+      },
+      {
+        q: 'Comment aimes-tu travailler ?',
+        llce: 'Lire des œuvres intégrales et croiser littérature, arts et cinéma.',
+        amc: 'Comparer plusieurs sources d’actualité et vérifier des faits.'
+      },
+      {
+        q: 'Quel projet te parle le plus pour la suite ?',
+        llce: 'Lettres, arts, traduction, édition, enseignement ou médiation culturelle.',
+        amc: 'Journalisme, droit, relations internationales, économie ou sciences politiques.'
+      }
+    ];
+    const answers = new Array(questions.length).fill(null);
+
+    const renderQuiz = () => {
+      const answeredCount = answers.filter(Boolean).length;
+      const llceScore = answers.filter((a) => a === 'llce').length;
+      const amcScore = answers.filter((a) => a === 'amc').length;
+      let resultHtml = '';
+      if (answeredCount === questions.length) {
+        let title = 'Profil équilibré (LLCE & AMC)';
+        let desc = 'Tu te retrouves autant dans l’approche culturelle que dans l’actualité. Regarde les œuvres au programme et discute avec ton professeur d’anglais.';
+        if (llceScore > amcScore) {
+          title = `Tendance LLCE (${llceScore}/${questions.length})`;
+          desc = 'Tu sembles particulièrement attiré·e par la littérature, les arts, le cinéma et l’analyse approfondie d’œuvres.';
+        } else if (amcScore > llceScore) {
+          title = `Tendance AMC (${amcScore}/${questions.length})`;
+          desc = 'Tu sembles particulièrement attiré·e par l’actualité anglophone, les médias, la société et la géopolitique.';
+        }
+        resultHtml = `<div class="quiz-result" role="status" aria-live="polite"><strong>${esc(title)}</strong><p>${esc(desc)}</p><button type="button" class="quiz-reset" id="quiz-reset">Recommencer le test</button></div>`;
+      }
+
+      quizBox.innerHTML = `<div class="quiz-grid">${questions.map((item, idx) => `
+        <fieldset class="quiz-card">
+          <legend><span class="quiz-num">0${idx + 1}</span> ${esc(item.q)}</legend>
+          <button type="button" class="quiz-opt ${answers[idx] === 'llce' ? 'is-selected' : ''}" data-idx="${idx}" data-val="llce">${esc(item.llce)}</button>
+          <button type="button" class="quiz-opt ${answers[idx] === 'amc' ? 'is-selected' : ''}" data-idx="${idx}" data-val="amc">${esc(item.amc)}</button>
+        </fieldset>`).join('')}</div>${resultHtml}`;
+
+      const resetBtn = $('quiz-reset');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          answers.fill(null);
+          renderQuiz();
+        });
+      }
+    };
+
+    quizBox.addEventListener('click', (e) => {
+      const btn = e.target.closest('.quiz-opt');
+      if (!btn) return;
+      answers[Number(btn.dataset.idx)] = btn.dataset.val;
+      renderQuiz();
+    });
+    renderQuiz();
+  }
+
   const toggle = document.querySelector('.menu-toggle');
   toggle.setAttribute('aria-label', d.ui.menuOpen);
   text('footer-updated', d.ui.updated); text('footer-title', d.footer.title); text('footer-text', d.footer.text); $('footer-source').textContent = d.footer.sourceLabel; $('footer-source').href = d.footer.sourceUrl; text('footer-back', d.footer.back);

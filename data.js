@@ -5,7 +5,7 @@
  */
 window.siteData = {
   ui: { faqEyebrow: 'FAQ / QUESTIONS FRÉQUENTES', faqTitle: 'Les questions\nqu’on se pose.', cycleLabel: 'CYCLE TERMINAL', literatureTag: 'LITTÉRATURE', filmTag: 'CINÉMA', themeCategories: ['LLCE · CULTURE & IMAGINAIRES', 'AMC · ÉCONOMIE, GÉOPOLITIQUE & SOCIÉTÉ'], updated: 'PROGRAMMES VÉRIFIÉS : DÉC. 2026', tableLabel: 'Comparatif LLCE et AMC', menuOpen: 'Ouvrir le menu', menuClose: 'Fermer le menu' },
-  nav: [{ label: 'Les spécialités', href: '#choisir' }, { label: 'Au programme', href: '#programme' }, { label: 'Après le bac', href: '#avenir' }],
+  nav: [{ label: 'Les spécialités', href: '#choisir' }, { label: 'Au programme', href: '#programme' }, { label: 'Après le bac', href: '#avenir' }, { label: 'Quiz', href: '#quiz' }],
   hero: {
     eyebrow: 'CAP SUR L’ANGLAIS', title: 'Deux spécialités.\nMille façons de découvrir le monde.',
     intro: 'Tu aimes l’anglais, mais tu hésites entre LLCE et AMC ? Explore leurs approches, leurs œuvres et leurs débouchés pour trouver celle qui te ressemble.',
@@ -40,10 +40,10 @@ window.siteData = {
       'Théâtre & satire : critique des mœurs et jeux de langage, d’Oscar Wilde à Harold Pinter'
     ],
     second: [
-      'Économie & numérique : les géants de la tech (GAFAM), l’intelligence artificielle et l’avenir du travail',
-      'Géopolitique : le soft power anglophone, les relations transatlantiques et les enjeux du Commonwealth',
-      'Environnement & urbanisme : transition écologique, mégapoles et justice climatique dans le monde anglophone',
-      'Médias & démocratie : liberté de la presse, désinformation et mouvements sociaux contemporains'
+      'Éducation & société (Première) : les lycées américains, l’enseignement en ligne, la place de la religion et les enjeux d’égalité',
+      'Numérique & mouvements sociaux (Première) : intelligence artificielle, transhumanisme et mobilisation Black Lives Matter',
+      'Inégalités & représentations (Terminale) : écarts salariaux et de richesse aux USA, population carcérale et minorités à l’écran',
+      'Villes, langue & diversité (Terminale) : gentrification à Londres, défis des mégapoles et diversité des accents en anglais'
     ],
     caption: 'Exemples d’objets d’étude en français pour illustrer les différentes approches (littéraire, culturelle, économique, géopolitique, médiatique) — les sujets précis varient selon le programme et le lycée.'
   },
