@@ -40,10 +40,10 @@ window.siteData = {
       'Théâtre & satire : critique des mœurs et jeux de langage, d’Oscar Wilde à Harold Pinter'
     ],
     second: [
-      'Économie & numérique : les géants de la tech (GAFAM), l’intelligence artificielle et l’avenir du travail',
-      'Géopolitique : le soft power anglophone, les relations transatlantiques et les enjeux du Commonwealth',
-      'Environnement & urbanisme : transition écologique, mégapoles et justice climatique dans le monde anglophone',
-      'Médias & démocratie : liberté de la presse, désinformation et mouvements sociaux contemporains'
+      'Éducation & société (Première) : les lycées américains, l’enseignement en ligne, la place de la religion et les enjeux d’égalité',
+      'Numérique & mouvements sociaux (Première) : intelligence artificielle, transhumanisme et mobilisation Black Lives Matter',
+      'Inégalités & représentations (Terminale) : écarts salariaux et de richesse aux USA, population carcérale et minorités à l’écran',
+      'Villes, langue & diversité (Terminale) : gentrification à Londres, défis des mégapoles et diversité des accents en anglais'
     ],
     caption: 'Exemples d’objets d’étude en français pour illustrer les différentes approches (littéraire, culturelle, économique, géopolitique, médiatique) — les sujets précis varient selon le programme et le lycée.'
   },
