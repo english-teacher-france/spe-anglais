@@ -84,50 +84,6 @@
   $('faq-title').innerHTML = esc(d.ui.faqTitle).replace(/\n/g, '<br>');
   $('faq-list').innerHTML = d.faq.map((item, i) => `<details class="faq-item"><summary><span class="faq-num">0${i + 1}</span>${esc(item.q)}<span class="faq-plus" aria-hidden="true"></span></summary><p>${esc(item.a)}</p></details>`).join('');
 
-  /* Mini-test d’orientation : contenus intégralement dans data.js. */
-  text('quiz-eyebrow', d.quiz.eyebrow);
-  text('quiz-title', d.quiz.title);
-  text('quiz-intro', d.quiz.intro);
-  const quizBox = $('quiz-box');
-  if (quizBox) {
-    const questions = d.quiz.questions;
-    const answers = new Array(questions.length).fill(null);
-    const renderQuiz = () => {
-      const answeredCount = answers.filter(Boolean).length;
-      const llceScore = answers.filter((a) => a === 'llce').length;
-      const amcScore = answers.filter((a) => a === 'amc').length;
-      let resultHtml = '';
-      if (answeredCount === questions.length) {
-        const results = d.quiz.results;
-        let title = results.balancedTitle;
-        let desc = results.balanced;
-        if (llceScore > amcScore) {
-          title = `${results.llceTitle} (${llceScore}/${questions.length})`;
-          desc = results.llce;
-        } else if (amcScore > llceScore) {
-          title = `${results.amcTitle} (${amcScore}/${questions.length})`;
-          desc = results.amc;
-        }
-        resultHtml = `<div class="quiz-result" role="status" aria-live="polite"><strong>${esc(title)}</strong><p>${esc(desc)}</p><button type="button" class="quiz-reset" id="quiz-reset">${esc(d.quiz.resetLabel)}</button></div>`;
-      }
-      quizBox.innerHTML = `<div class="quiz-grid">${questions.map((item, idx) => `
-        <fieldset class="quiz-card">
-          <legend><span class="quiz-num">0${idx + 1}</span> ${esc(item.q)}</legend>
-          <button type="button" class="quiz-opt ${answers[idx] === 'llce' ? 'is-selected' : ''}" aria-pressed="${answers[idx] === 'llce'}" data-idx="${idx}" data-val="llce">${esc(item.llce)}</button>
-          <button type="button" class="quiz-opt ${answers[idx] === 'amc' ? 'is-selected' : ''}" aria-pressed="${answers[idx] === 'amc'}" data-idx="${idx}" data-val="amc">${esc(item.amc)}</button>
-        </fieldset>`).join('')}</div>${resultHtml}`;
-      const resetBtn = $('quiz-reset');
-      if (resetBtn) resetBtn.addEventListener('click', () => { answers.fill(null); renderQuiz(); });
-    };
-    quizBox.addEventListener('click', (e) => {
-      const btn = e.target.closest('.quiz-opt');
-      if (!btn) return;
-      answers[Number(btn.dataset.idx)] = btn.dataset.val;
-      renderQuiz();
-    });
-    renderQuiz();
-  }
-
   const toggle = document.querySelector('.menu-toggle');
   toggle.setAttribute('aria-label', d.ui.menuOpen);
   text('footer-updated', d.ui.updated); text('footer-title', d.footer.title); text('footer-text', d.footer.text); $('footer-source').textContent = d.footer.sourceLabel; $('footer-source').href = d.footer.sourceUrl; text('footer-back', d.footer.back);
