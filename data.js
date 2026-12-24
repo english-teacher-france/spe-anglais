@@ -5,7 +5,7 @@
  */
 window.siteData = {
   ui: { faqEyebrow: 'FAQ / QUESTIONS FRÉQUENTES', faqTitle: 'Les questions\nqu’on se pose.', cycleLabel: 'CYCLE TERMINAL', literatureTag: 'LITTÉRATURE', filmTag: 'CINÉMA', themeCategories: ['LLCE · CULTURE & IMAGINAIRES', 'AMC · ÉCONOMIE, GÉOPOLITIQUE & SOCIÉTÉ'], updated: 'PROGRAMMES VÉRIFIÉS : DÉC. 2026', tableLabel: 'Comparatif LLCE et AMC', menuOpen: 'Ouvrir le menu', menuClose: 'Fermer le menu' },
-  nav: [{ label: 'Les spécialités', href: '#choisir' }, { label: 'Au programme', href: '#programme' }, { label: 'Après le bac', href: '#avenir' }, { label: 'Quiz', href: '#quiz' }],
+  nav: [{ label: 'Les spécialités', href: '#choisir' }, { label: 'Au programme', href: '#programme' }, { label: 'Après le bac', href: '#avenir' }],
   hero: {
     eyebrow: 'CAP SUR L’ANGLAIS', title: 'Deux spécialités.\nMille façons de découvrir le monde.',
     intro: 'Tu aimes l’anglais, mais tu hésites entre LLCE et AMC ? Explore leurs approches, leurs œuvres et leurs débouchés pour trouver celle qui te ressemble.',
@@ -58,21 +58,6 @@ window.siteData = {
     { icon: '08', sector: 'Recherche & enseignement', roles: ['Études anglophones, sciences sociales', 'Enseignement (avec concours et formation)', 'Recherche, documentation et veille'], edge: 'Lire des sources en anglais, transmettre des idées et mener une enquête rigoureuse.' }
   ], note: 'Parcours indicatifs : ces métiers nécessitent des études, expériences ou concours spécifiques. Renseigne-toi sur les formations et parle à des professionnel·les.' },
   choose: { eyebrow: 'TON PETIT BILAN', title: 'Deux phrases pour t’aider à trancher', llce: 'Je veux comprendre les cultures à travers les histoires, les textes, les images et les arts.', amc: 'Je veux relier l’anglais à l’actualité, aux médias et aux grands débats de société.', conclusion: 'Tu te retrouves dans les deux ? C’est normal : compare les cours proposés dans ton établissement, tes envies de lecture et les sujets qui te donnent envie d’en savoir plus.' },
-  quiz: {
-    eyebrow: 'MINI-TEST D’ORIENTATION', title: '4 questions pour y voir plus clair',
-    intro: 'Réponds spontanément : ce mini-test te donne une tendance indicative entre LLCE et AMC.',
-    questions: [
-      { q: 'Quel type de document préfères-tu analyser ?', llce: 'Un roman, une nouvelle, une pièce de théâtre ou un film.', amc: 'Un article de presse, un discours politique ou une infographie.' },
-      { q: 'Qu’est-ce qui t’attire le plus en cours d’anglais ?', llce: 'Interpréter des symboles, des personnages et l’histoire des idées.', amc: 'Débattre de l’actualité, de la géopolitique et des enjeux de société.' },
-      { q: 'Comment aimes-tu travailler ?', llce: 'Lire des œuvres intégrales et croiser littérature, arts et cinéma.', amc: 'Comparer plusieurs sources d’actualité et vérifier des faits.' },
-      { q: 'Quel projet te parle le plus pour la suite ?', llce: 'Lettres, arts, traduction, édition, enseignement ou médiation culturelle.', amc: 'Journalisme, droit, relations internationales, économie ou sciences politiques.' }
-    ],
-    results: {
-      balancedTitle: 'Profil équilibré (LLCE & AMC)', balanced: 'Tu te retrouves autant dans l’approche culturelle que dans l’actualité. Regarde les œuvres au programme et discute avec ton professeur d’anglais.',
-      llceTitle: 'Tendance LLCE', llce: 'Tu sembles particulièrement attiré·e par la littérature, les arts, le cinéma et l’analyse approfondie d’œuvres.',
-      amcTitle: 'Tendance AMC', amc: 'Tu sembles particulièrement attiré·e par l’actualité anglophone, les médias, la société et la géopolitique.'
-    }, resetLabel: 'Recommencer le test'
-  },
   faq: [{ q: 'Est-ce qu’il faut déjà être bilingue ?', a: 'Non, mais il faut aimer pratiquer et accepter de progresser avec régularité. Le niveau visé en fin de cycle est élevé. Échange avec ton ou ta prof d’anglais pour faire le point sur tes acquis et tes habitudes de travail.' }, { q: 'LLCE est-elle plus difficile qu’AMC ?', a: 'Aucune n’est plus facile en soi. Les deux demandent un bon investissement, une expression claire et de la curiosité. Le type de documents et de sujets qui te motive peut faire la différence.' }, { q: 'Est-ce que ces spécialités garantissent un métier ?', a: 'Non. Elles construisent des compétences utiles, mais les métiers cités demandent généralement un parcours post-bac adapté, parfois des concours, une autre spécialité ou une expérience professionnelle.' }, { q: 'Où trouver le programme officiel à jour ?', a: 'Les liens vers les Bulletins officiels sont fournis au-dessus des listes d’œuvres. Les programmes limitatifs changent selon les années : vérifie toujours les dates et les consignes de tes professeur·es.' }],
   footer: { title: 'À toi d’écrire la suite.', text: 'Site d’information pour t’aider à explorer. Il ne remplace pas les conseils de ton/ta professeur·e d’anglais ni les sources officielles.', sourceLabel: 'Programmes officiels sur Éduscol', sourceUrl: 'https://eduscol.education.gouv.fr/5814/programmes-et-ressources-en-langues-litteratures-et-cultures-etrangeres-et-regionales-voie-g', back: 'Retour en haut' }
 };
