@@ -34,9 +34,7 @@
 
   const amc = d.programme.amc;
   if (amc && $('program-amc')) {
-    const axes = (amc.axes || []).map((group) => `<li><strong>${esc(group.level)}</strong><ul>${group.items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul></li>`).join('');
-    const supports = (amc.supports || []).map((item) => `<li>${esc(item)}</li>`).join('');
-    $('program-amc').innerHTML = `<p class="eyebrow">${esc(amc.eyebrow)}</p><h3 id="program-amc-title">${esc(amc.title)}</h3><p>${esc(amc.text)}</p><div class="amc-grid"><section class="amc-subcard"><h4>${esc(amc.axesTitle)}</h4><ul>${axes}</ul></section><section class="amc-subcard"><h4>${esc(amc.supportsTitle)}</h4><ul>${supports}</ul></section></div><a href="${esc(amc.url)}" target="_blank" rel="noopener noreferrer">${esc(amc.linkLabel)} <span aria-hidden="true">↗</span></a>`;
+    $('program-amc').innerHTML = `<p class="eyebrow">${esc(amc.eyebrow)}</p><h3 id="program-amc-title">${esc(amc.title)}</h3><p>${esc(amc.text)}</p><a href="${esc(amc.url)}" target="_blank" rel="noopener noreferrer">${esc(amc.linkLabel)} <span aria-hidden="true">↗</span></a>`;
   }
 
   const thumbnailCacheKey = 'spe-anglais-wikipedia-thumbnails-v2';
