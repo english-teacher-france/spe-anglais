@@ -14,7 +14,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .brand-mark{height:36px;width:36px;border-radius:50%;background:var(--coral);display:grid;place-items:center;color:#fff;font:600 20px var(--serif)}
 nav{display:flex;align-items:center;gap:8px;margin-left:auto}
 nav a{font-size:13px;text-decoration:none;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid transparent;transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
-nav a:hover{background:rgba(227,101,78,.12);color:var(--coral)}
+nav a:hover{background:rgba(227,101,78,.12);color:var(--coral-text)}
 nav a.is-active{background:var(--coral);color:#fff;border-color:var(--coral)}
 .nav-cta{font-size:13px;text-decoration:none;font-weight:700;border-bottom:1px solid;padding-bottom:4px;white-space:nowrap;flex-shrink:0}
 .nav-cta:hover,.text-link:hover,.footer-links a:hover{color:var(--coral-text)}
@@ -88,20 +88,6 @@ nav a.is-active{background:var(--coral);color:#fff;border-color:var(--coral)}
 .shared-note h3{font:500 22px var(--serif);margin:0 0 6px}
 .shared-note p{font-size:15px;color:var(--muted);margin:0;max-width:860px}
 
-.quiz-box{margin-top:32px;background:#fff;border:1px solid var(--line);padding:32px 36px}
-.quiz-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.quiz-card{min-width:0;margin:0;padding:20px;border:1px solid var(--line);background:var(--paper)}
-.quiz-card legend{padding:0 6px;font:500 21px/1.35 var(--serif)}
-.quiz-num{font:12px var(--mono);letter-spacing:.08em;color:var(--coral-text);margin-right:6px}
-.quiz-card .quiz-opt{display:block;width:100%;margin-top:10px}
-.quiz-opt{text-align:left;padding:16px 18px;border:1px solid var(--line);background:var(--paper);font:600 15px/1.45 var(--sans);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,color .2s,transform .15s}
-.quiz-opt:hover{border-color:var(--coral);background:#fbefe9;transform:translateY(-1px)}
-.quiz-opt.is-selected,.quiz-opt.is-selected:hover{border-color:var(--coral);background:var(--coral);color:#fff}
-.quiz-result{border-top:1px solid var(--line);padding-top:18px;margin-top:22px}
-.quiz-result strong{display:block;font:500 26px/1.15 var(--serif);color:var(--coral-text);margin-bottom:8px}
-.quiz-result p{margin:0 0 16px;font-size:15px;color:var(--muted);max-width:680px}
-.quiz-reset{border:1px solid var(--ink);background:transparent;color:var(--ink);padding:10px 18px;font:700 13px var(--sans);cursor:pointer}
-.quiz-reset:hover{background:var(--ink);color:#fff}
 
 .compare-section{background:var(--ink);color:#f7f2e8}
 .compare-section .section{padding-top:86px;padding-bottom:84px}
@@ -148,6 +134,10 @@ th:first-child,td:first-child{padding-left:0;width:36%;color:#cfd3cb}
 .amc-callout h3{font:500 26px/1.15 var(--serif);margin:0 0 8px}
 .amc-callout p:not(.eyebrow){font-size:15px;line-height:1.7;color:#2e3540;max-width:800px;margin:0 0 12px}
 .amc-callout a{font-size:14px;font-weight:800;color:#2c4472;text-underline-offset:3px}
+.amc-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin:20px 0 16px}
+.amc-subcard{min-width:0;padding:18px 20px;background:rgba(255,255,255,.48);border:1px solid rgba(44,68,114,.16)}
+.amc-subcard h4{font:500 20px/1.2 var(--serif);margin:0 0 12px;color:#263c67}
+.amc-subcard ul{padding-left:19px;margin:0;display:grid;gap:8px;font-size:14px;line-height:1.55;color:#2e3540}
 .site-data-error{margin:24px auto;max-width:var(--max);padding:18px 24px;border:2px solid #a1261d;background:#fff0ed;color:#711c16;font-weight:700}
 
 
@@ -252,10 +242,8 @@ th:first-child,td:first-child{padding-left:0;width:36%;color:#cfd3cb}
   .specialty-card{padding:26px 24px;min-height:0}
   .specialty-card h3{font-size:54px}
   .shared-note{grid-template-columns:34px 1fr;padding:19px 17px}
-  .quiz-box{padding:22px 20px}
-  .quiz-card{padding:17px}
   .amc-callout{padding:21px 19px}
-  .quiz-grid{grid-template-columns:1fr}
+  .amc-grid{grid-template-columns:1fr}
   .compare-section .section{padding-top:68px;padding-bottom:65px}
   .table-scroll{position:relative;padding-right:24px;-webkit-mask-image:linear-gradient(to right,black 85%,transparent 100%);mask-image:linear-gradient(to right,black 85%,transparent 100%)}
   th,td{padding:13px 12px;font-size:14px}

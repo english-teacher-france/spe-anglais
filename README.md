@@ -6,7 +6,7 @@ Un site statique d’orientation en français pour aider les lycéen·nes à dé
 
 **Tous les textes, listes, métiers, œuvres et liens sont centralisés dans `data.js`.** Pour une mise à jour ordinaire, ne modifiez que ce fichier.
 
-1. Ouvrez le dépôt GitHub `fred-kite/spe-anglais` et sélectionnez la branche `testing` (ou la branche publiée par votre équipe).
+1. Ouvrez le dépôt GitHub `fred-kite/spe-anglais` et sélectionnez la branche `testing`. Cette branche sert aux essais et à la préparation des changements ; elle n’est pas la référence publique. La branche `main` est la branche de référence publiée, associée au site `https://fred-kite.github.io/spe-anglais/`.
 2. Cliquez sur `data.js`, puis sur l’icône crayon **Edit this file**.
 3. Repérez le bloc à modifier : les commentaires en français servent de repères. Les intitulés des clés indiquent à quoi sert chaque liste (par exemple `careers.groups`, `specialties` ou `programme.first`).
 4. Remplacez le texte entre guillemets. Pour ajouter un élément à une liste, copiez une ligne/entrée existante et gardez les virgules et accolades. Dans une chaîne de caractères, écrivez `\'` pour une apostrophe si la valeur utilise des apostrophes droites, ou préférez les apostrophes typographiques `’`.
@@ -19,9 +19,9 @@ Un site statique d’orientation en français pour aider les lycéen·nes à dé
 
 1. Dans le dépôt, ouvrez **Settings → Pages**.
 2. Sous **Build and deployment**, choisissez **Deploy from a branch**.
-3. Choisissez `testing` (ou la branche que vous souhaitez publier) et le dossier **/ (root)**, puis **Save**.
-4. Après le premier déploiement, l’adresse du site apparaît dans cette page. Pour `fred-kite/spe-anglais`, si la branche `testing` est publiée depuis la racine, son URL habituelle est `https://fred-kite.github.io/spe-anglais/` (à confirmer dans Settings → Pages). Les mises à jour de la branche sélectionnée sont publiées automatiquement (cela peut prendre quelques minutes).
-5. Pour un site destiné au public, vous pouvez publier la branche `main` une fois le contenu validé ; le code relatif fonctionne aussi sur une URL GitHub Pages de projet.
+3. Pour la publication de référence, choisissez `main` et le dossier **/ (root)**, puis **Save**. `testing` peut être sélectionnée temporairement pour une prévisualisation, mais cela change la branche publiée par Pages : rétablissez `main` après le test.
+4. L’adresse de référence de `fred-kite/spe-anglais` est `https://fred-kite.github.io/spe-anglais/` ; vérifiez dans **Settings → Pages** que la source est bien `main` à la racine. Les mises à jour de la branche publiée sont déployées automatiquement (cela peut prendre quelques minutes).
+5. Une fois le contenu vérifié dans `testing`, reportez les changements validés dans `main` : c’est `main` qui porte la version de référence du site à `https://fred-kite.github.io/spe-anglais/`. La branche `testing` reste l’espace de test/staging ; publier ou prévisualiser `testing` séparément exige de la sélectionner explicitement dans **Settings → Pages** et ne remplace pas la référence publique tant que `main` est la branche publiée.
 
 ## Fichiers
 
