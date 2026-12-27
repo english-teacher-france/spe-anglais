@@ -34,15 +34,24 @@
 
   const amc = d.programme.amc;
   if (amc && $('program-amc')) {
-    $('program-amc').innerHTML = `<p class="eyebrow">${esc(amc.eyebrow)}</p><h3 id="program-amc-title">${esc(amc.title)}</h3><p>${esc(amc.text)}</p><a href="${esc(amc.url)}" target="_blank" rel="noopener noreferrer">${esc(amc.linkLabel)} <span aria-hidden="true">↗</span></a>`;
+    const axes = (amc.axes || []).map((group) => `<li><strong>${esc(group.level)}</strong><ul>${group.items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul></li>`).join('');
+    const supports = (amc.supports || []).map((item) => `<li>${esc(item)}</li>`).join('');
+    $('program-amc').innerHTML = `<p class="eyebrow">${esc(amc.eyebrow)}</p><h3 id="program-amc-title">${esc(amc.title)}</h3><p>${esc(amc.text)}</p><div class="amc-grid"><section class="amc-subcard"><h4>${esc(amc.axesTitle)}</h4><ul>${axes}</ul></section><section class="amc-subcard"><h4>${esc(amc.supportsTitle)}</h4><ul>${supports}</ul></section></div><a href="${esc(amc.url)}" target="_blank" rel="noopener noreferrer">${esc(amc.linkLabel)} <span aria-hidden="true">↗</span></a>`;
   }
 
-  const thumbnailCacheKey = 'spe-anglais-wikipedia-thumbnails-v1';
+  const thumbnailCacheKey = 'spe-anglais-wikipedia-thumbnails-v2';
+  const thumbnailCacheTtl = 7 * 24 * 60 * 60 * 1000;
   let thumbnailCache = {};
-  try { thumbnailCache = JSON.parse(sessionStorage.getItem(thumbnailCacheKey) || '{}') || {}; } catch (_) { thumbnailCache = {}; }
+  try {
+    const stored = JSON.parse(localStorage.getItem(thumbnailCacheKey) || '{}') || {};
+    const now = Date.now();
+    Object.entries(stored).forEach(([wiki, entry]) => {
+      if (entry && Number.isFinite(entry.expiresAt) && entry.expiresAt > now) thumbnailCache[wiki] = entry;
+    });
+  } catch (_) { thumbnailCache = {}; }
   const saveThumbnail = (wiki, url) => {
-    thumbnailCache[wiki] = url || null;
-    try { sessionStorage.setItem(thumbnailCacheKey, JSON.stringify(thumbnailCache)); } catch (_) { /* stockage indisponible */ }
+    thumbnailCache[wiki] = { url: url || null, expiresAt: Date.now() + thumbnailCacheTtl };
+    try { localStorage.setItem(thumbnailCacheKey, JSON.stringify(thumbnailCache)); } catch (_) { /* stockage indisponible */ }
   };
   const loadThumbnail = (img) => {
     if (img.dataset.requested) return;
@@ -55,7 +64,7 @@
       img.src = url;
       if (img.complete && img.naturalWidth) img.classList.add('is-loaded');
     };
-    if (Object.prototype.hasOwnProperty.call(thumbnailCache, wiki)) { show(thumbnailCache[wiki]); return; }
+    if (Object.prototype.hasOwnProperty.call(thumbnailCache, wiki)) { show(thumbnailCache[wiki].url); return; }
     fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wiki.replace(/ /g, '_'))}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
